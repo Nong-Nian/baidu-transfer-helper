@@ -1,11 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "百度网盘批量转存助手（跨浏览器版）",
-  "version": "1.0.1",
-  "description": "自动递归拆分并转存超过数量限制的百度网盘分享目录，支持自定义保存目录。",
+  "name": "网盘链接批存助手（跨浏览器版）",
+  "version": "1.1.0",
+  "description": "批量识别百度、夸克、UC 网盘分享并转存到自己的网盘，支持自动建目录、失败重试和目录 Tab 补全。",
   "action": {
-    "default_popup": "popup.html",
-    "default_title": "百度网盘批量转存"
+    "default_title": "打开 / 收起网盘链接批存助手"
   },
   "icons": {
     "16": "icons/icon16.png",
@@ -14,16 +13,34 @@
     "128": "icons/icon128.png"
   },
   "permissions": [
-    "storage",
     "cookies",
     "declarativeNetRequestWithHostAccess"
   ],
   "host_permissions": [
-    "https://pan.baidu.com/*"
+    "https://pan.baidu.com/*",
+    "https://yun.baidu.com/*",
+    "https://pan.quark.cn/*",
+    "https://drive.uc.cn/*",
+    "https://drive-pc.quark.cn/*",
+    "https://pc-api.uc.cn/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://pan.baidu.com/*",
+        "https://yun.baidu.com/*",
+        "https://pan.quark.cn/*",
+        "https://drive.uc.cn/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
   ],
   "background": {
     "scripts": [
-      "core.js",
       "background.js"
     ]
   },
